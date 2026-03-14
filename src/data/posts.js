@@ -17,14 +17,19 @@ export const posts = [
       'Cada error que aparece es una oportunidad para mejorar. Cada ajuste en el diseño o en la lógica me obliga a entender mejor lo que estoy haciendo. Mi objetivo no es solo escribir código que funcione, sino escribir código claro, estructurado y mantenible.',
     ],
   },
-  // Ejemplo para añadir más posts:
-  // {
-  //   slug: 'mi-nuevo-post',
-  //   title: 'Título del post',
-  //   excerpt: 'Resumen corto...',
-  //   date: '2024-02-01',
-  //   content: ['Párrafo 1...', 'Párrafo 2...'],
-  // },
+
+  {
+    slug: 'estudiando-coding-avanzado',
+    title: 'Estudiando coding avanzado para proyectos y negocios',
+    excerpt: 'Estoy estudiando coding avanzado para mejorar mis habilidades y desarrollar proyectos que puedan convertirse en soluciones reales para negocios.',
+    date: '2026-02-01',
+    content: [
+      'Actualmente estoy estudiando coding avanzado, con el objetivo de mejorar mis habilidades y poder desarrollar proyectos más completos.',
+      'Mi enfoque ya no está solo en aprender conceptos básicos, sino en entender cómo se construyen aplicaciones reales que puedan ser útiles para proyectos y negocios.',
+      'En esta etapa estoy practicando con nuevas herramientas y tecnologías, trabajando en la estructura de las aplicaciones, la organización del código y la creación de funcionalidades más complejas.',
+      'Cada proyecto que desarrollo es una oportunidad para experimentar, cometer errores y seguir mejorando.',
+    ],
+   },
 ]
 
 /**
