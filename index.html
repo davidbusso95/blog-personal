@@ -1,116 +1,14 @@
 <!doctype html>
-<html lang="en">
+<html lang="es">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>David Busso | Front-End Developer</title>
-    <link rel="stylesheet" href="./css/style.css" />
+    <meta name="description" content="Portfolio y blog de David Busso. Desarrollo web Front End, proyectos reales y aprendizaje." />
   </head>
   <body>
-    <header>
-      <!-- Encabezado principal con presentación -->
-      <img src="./img/foto-perfil.png" alt="foto de perfil de David Busso" />
-      <h1>David Busso</h1>
-      <p>Desarrollador Web Front-End</p>
-      <nav>
-        <a href="#sobre-mi">Sobre mi</a>
-        <a href="#proyectos">Proyectos</a>
-        <a href="./blog.html">Blog</a>
-        <a href="#contacto">Contacto</a>
-      </nav>
-
-      <button id="toggle-theme">🌙</button>
-    </header>
-
-    <!-- Contenido principal del sitio -->
-    <main>
-      <section id="sobre-mi">
-        <!-- Sección de presentación profesional -->
-        <h2>Sobre mi</h2>
-        <p>
-          Soy desarrollador web Front End en formación, enfocado en aprender a
-          través de proyectos reales.
-          <br />
-          Me interesa construir sitios web claros, funcionales y bien
-          estructurados, aplicando buenas prácticas de HTML, CSS y JavaScript.
-          <br />
-          Mi objetivo es seguir creciendo como desarrollador y conseguir mi
-          primer trabajo en el área, aportando compromiso, ganas de aprender y
-          soluciones simples que funcionen.
-        </p>
-      </section>
-
-      <section id="proyectos">
-        <!-- Sección de proyectos desarrollados -->
-        <h2>Proyectos</h2>
-
-        <div class="proyectos-container">
-          <!-- Proyecto Busso Motos -->
-          <div class="card-proyecto">
-            <img src="./img/bussomotos-web.png" alt="Sitio web Busso Motos" />
-            <h3>Busso Motos</h3>
-            <p>
-              Sitio web para concesionaria de motos. Diseño responsive,
-              estructura clara y optimización básica.
-            </p>
-            <a
-              href="https://davidbusso95.github.io/bussomotos-web/"
-              target="_blank"
-            >
-              Ver sitio
-            </a>
-            <a
-              href="https://github.com/davidbusso95/bussomotos-web"
-              target="_blank"
-            >
-              Ver código
-            </a>
-          </div>
-
-          <!-- Proyecto Inversor App -->
-          <div class="card-proyecto">
-            <img src="./img/inversor-app.png" alt="Aplicación Inversor App" />
-            <h3>Inversor App</h3>
-            <p>
-              Aplicación web para seguimiento de inversiones. Implementa lógica
-              con JavaScript y manejo de datos.
-            </p>
-            <a
-              href="https://davidbusso95.github.io/inversor-app/"
-              target="_blank"
-            >
-              Ver sitio
-            </a>
-            <a
-              href="https://github.com/davidbusso95/inversor-app"
-              target="_blank"
-            >
-              Ver código
-            </a>
-          </div>
-        </div>
-      </section>
-    </main>
-
-    <footer id="contacto">
-      <!-- Información de contacto -->
-      <p>Email: david.busso95@gmail.com</p>
-      <p>
-        <a href="https://github.com/davidbusso-developer">GitHub</a> |
-        <a href="https://www.linkedin.com/in/david-busso/">LinkedIn</a>
-      </p>
-    </footer>
-
-    <!-- Botón WhatsApp flotante -->
-    <a
-      href="https://wa.me/5493513048123"
-      class="wpp-btn"
-      target="_blank"
-      aria-label="Contactar por WhatsApp"
-    >
-      <img src="./img/whatsapp.png" alt="logo-whatsapp" />
-    </a>
-
-    <script src="./js/script.js"></script>
+    <!-- Punto de montaje de la app React -->
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

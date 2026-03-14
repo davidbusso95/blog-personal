@@ -1,38 +1,90 @@
 # 💻 David Busso | Portfolio & Blog
 
-Sitio web personal desarrollado para presentar mi perfil como Front-End Developer, mostrar proyectos reales y compartir mi proceso de aprendizaje en desarrollo web.
+Sitio web personal desarrollado en **React** para presentar mi perfil como Front-End Developer, mostrar proyectos reales y compartir mi proceso de aprendizaje en desarrollo web.
 
 ---
 
 ## 🚀 Tecnologías utilizadas
 
-- HTML5
-- CSS3 (Mobile First, Flexbox)
-- JavaScript (DOM, eventos, localStorage)
-- Diseño responsive
-- Modo claro / oscuro
+- **React 18** – Interfaz basada en componentes
+- **Vite** – Build y dev server
+- **React Router 6** – Rutas (/, /blog, /blog/:slug)
+- **CSS** – Estilos globales, modo claro/oscuro, responsive (Mobile First, Flexbox)
 
 ---
 
-## 📂 Secciones del sitio
+## 📂 Estructura del proyecto (React)
 
-- **Sobre mí** → Presentación profesional.
-- **Proyectos** → Trabajos reales desarrollados.
-- **Blog** → Artículos sobre mi proceso de aprendizaje.
-- **Contacto** → Información y enlaces profesionales.
+```
+src/
+├── components/     # Layout, Header, Footer, ProjectCard, BlogCard, WhatsAppButton
+├── data/           # posts.js, projects.js (datos para blog y proyectos)
+├── pages/          # Home, Blog, Post
+├── App.jsx         # Rutas
+├── main.jsx        # Entrada de la app
+└── index.css       # Estilos globales
+public/
+└── img/            # Imágenes (se sirven en /img/...)
+```
 
 ---
 
-## ✨ Funcionalidades implementadas
+## 🛠 Cómo ejecutar
 
-- Menú responsive
-- Scroll suave entre secciones
-- Validación de formularios con JavaScript
-- Mensajes dinámicos
-- Modo oscuro con persistencia en localStorage
-- Animaciones al hacer scroll
-- Contador de visitas con localStorage
-- Botón flotante de WhatsApp
+**Requisitos:** Node.js 18+ y npm.
+
+```bash
+# Instalar dependencias
+npm install
+
+# Modo desarrollo (abre http://localhost:5173)
+npm run dev
+
+# Build para producción (genera la carpeta dist/)
+npm run build
+
+# Vista previa del build
+npm run preview
+```
+
+Si despliegas en **GitHub Pages** en un repositorio de proyecto (ej. `usuario.github.io/Blog/`), edita `vite.config.js` y cambia `base: '/'` por `base: '/Blog/'` antes de hacer `npm run build`.
+
+---
+
+## ✏ Cómo añadir un nuevo post al blog
+
+1. Abre `src/data/posts.js`.
+2. Añade un objeto al array `posts` con:
+   - `slug`: URL del artículo (ej. `mi-nuevo-post`) → quedará en `/blog/mi-nuevo-post`
+   - `title`: Título
+   - `excerpt`: Resumen que se ve en la lista del blog
+   - `date`: Fecha (ej. `'2024-02-01'`)
+   - `content`: Array de strings, cada uno es un párrafo
+
+Ejemplo:
+
+```js
+{
+  slug: 'segundo-articulo',
+  title: 'Mi segundo artículo',
+  excerpt: 'Un resumen corto...',
+  date: '2024-02-01',
+  content: [
+    'Primer párrafo del artículo...',
+    'Segundo párrafo...',
+  ],
+}
+```
+
+---
+
+## ✨ Funcionalidades
+
+- Navegación con React Router (sin recargar la página)
+- Modo oscuro con persistencia en `localStorage`
+- Scroll suave a secciones (Sobre mí, Proyectos, Contacto) desde el header
+- Botón flotante de WhatsApp que aparece al hacer scroll
+- Diseño responsive y accesible (enlaces con `rel="noopener noreferrer"`, `aria-label` donde aplica)
 
 ---
 
@@ -41,22 +93,17 @@ Sitio web personal desarrollado para presentar mi perfil como Front-End Develope
 ### 🔹 Busso Motos
 Sitio web para concesionaria de motos, completamente responsive.
 
-🔗 Ver online:  
-https://davidbusso95.github.io/busso-motos/
-
----
+🔗 Ver online: https://davidbusso95.github.io/bussomotos-web/
 
 ### 🔹 Inversor App
 Aplicación web para seguimiento de inversiones con lógica en JavaScript y almacenamiento local.
 
-🔗 Ver online:  
-https://davidbusso95.github.io/inversor-app/
+🔗 Ver online: https://davidbusso95.github.io/inversor-app/
 
----
+### 🔹 Gotas de Luz
+Sitio web para organización sin ánimo de lucro.
 
-## 🎯 Objetivo del proyecto
-
-El objetivo de este sitio es aplicar buenas prácticas de desarrollo Front-End y construir experiencia a través de proyectos reales, mejorando estructura, legibilidad y organización del código.
+🔗 Ver online: https://davidbusso95.github.io/Gotas-de-luz-web/
 
 ---
 

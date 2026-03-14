@@ -1,0 +1,352 @@
+/* ==============================
+   VARIABLES Y RESET
+   Colores base y normalización del modelo de caja
+============================== */
+
+:root {
+  --color-blanco: #fff;
+  --color-principal: #1f2933;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* ==============================
+   ESTILOS BASE
+============================== */
+
+body {
+  font-family: Arial, sans-serif;
+  background-color: var(--color-blanco);
+  color: var(--color-principal);
+  line-height: 1.6;
+}
+
+/* Scroll suave para anclas (#sobre-mi, #proyectos, #contacto) */
+html {
+  scroll-behavior: smooth;
+}
+
+/* ==============================
+   MODO OSCURO
+   Clase .dark en body (controlada desde React)
+============================== */
+
+body.dark {
+  background-color: #121212;
+  color: #eaeaea;
+}
+
+body.dark header {
+  background-color: #000;
+}
+
+body.dark section {
+  background-color: #1e1e1e;
+}
+
+body.dark .card-proyecto,
+body.dark .card-blog {
+  background: #2a2a2a;
+  color: #eaeaea;
+}
+
+body.dark .card-blog h3 a,
+body.dark .leer-mas {
+  color: #9fd3c7;
+}
+
+body.dark .blog-resumen {
+  color: #b0b0b0;
+}
+
+body.dark .post-container p {
+  color: #c0c0c0;
+}
+
+/* ==============================
+   HEADER
+============================== */
+
+header {
+  background-color: #1f2933;
+  color: white;
+  padding: 30px 20px;
+  text-align: center;
+}
+
+header h1 {
+  margin-bottom: 5px;
+}
+
+header p {
+  margin-top: 0;
+  font-size: 1.1rem;
+  opacity: 0.9;
+}
+
+header img {
+  width: 250px;
+  border-radius: 50%;
+  max-width: 100%;
+  height: auto;
+}
+
+nav {
+  margin-top: 15px;
+}
+
+nav a {
+  color: #9fd3c7;
+  margin: 0 10px;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+nav a:hover {
+  text-decoration: underline;
+}
+
+/* ==============================
+   BOTÓN CAMBIO DE TEMA (en header)
+============================== */
+
+#toggle-theme {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 1.4rem;
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  z-index: 1000;
+}
+
+#toggle-theme:focus,
+#toggle-theme:active {
+  outline: none;
+  box-shadow: none;
+}
+
+/* ==============================
+   SECCIONES (Home: sobre-mi, proyectos)
+============================== */
+
+section {
+  padding: 30px;
+  max-width: 900px;
+  margin: 30px auto;
+  background: white;
+  border-radius: 6px;
+}
+
+h2 {
+  border-bottom: 2px solid #ddd;
+  padding-bottom: 10px;
+}
+
+/* ==============================
+   CARDS DE PROYECTOS
+============================== */
+
+.proyectos-container {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.card-proyecto {
+  background: #f4f4f4;
+  padding: 20px;
+  border-radius: 10px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card-proyecto img {
+  width: 100%;
+  border-radius: 8px;
+  margin-bottom: 10px;
+}
+
+.card-proyecto:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+}
+
+.card-proyecto a {
+  display: inline-block;
+  margin-top: 8px;
+  margin-right: 8px;
+  padding: 6px 12px;
+  text-decoration: none;
+  background: #111;
+  color: #fff;
+  border-radius: 5px;
+  transition: opacity 0.3s ease;
+}
+
+.card-proyecto a:hover {
+  opacity: 0.8;
+}
+
+/* ==============================
+   FOOTER
+============================== */
+
+footer {
+  text-align: center;
+  padding: 20px;
+  color: #666;
+}
+
+footer a {
+  color: #9fd3c7;
+}
+
+/* ==============================
+   BOTÓN WHATSAPP FLOTANTE
+============================== */
+
+.wpp-btn {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  width: 55px;
+  height: 55px;
+  background-color: #25d366;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.8rem;
+  text-decoration: none;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(20px);
+  z-index: 1000;
+}
+
+.wpp-btn.show {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+.wpp-btn:hover {
+  transform: scale(1.1);
+}
+
+.wpp-btn img {
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
+}
+
+/* ==============================
+   PÁGINA BLOG (listado)
+============================== */
+
+.blog-header {
+  text-align: center;
+  padding: 40px 20px;
+}
+
+.blog-container {
+  padding: 40px 20px;
+  max-width: 1000px;
+  margin: auto;
+}
+
+.blog-posts {
+  margin-bottom: 60px;
+}
+
+.blog-proyectos {
+  margin-bottom: 60px;
+}
+
+.card-blog {
+  background: #f4f4f4;
+  padding: 20px;
+  border-radius: 10px;
+  margin-bottom: 20px;
+  transition: transform 0.3s ease;
+}
+
+.card-blog:hover {
+  transform: translateY(-5px);
+}
+
+.card-blog h3 a {
+  text-decoration: none;
+  color: #111;
+}
+
+.blog-resumen {
+  margin: 15px 0;
+  line-height: 1.6;
+  color: #444;
+}
+
+.leer-mas {
+  text-decoration: none;
+  font-weight: bold;
+  color: #111;
+  transition: opacity 0.3s ease;
+}
+
+.leer-mas:hover {
+  opacity: 0.7;
+}
+
+.btn-volver {
+  display: inline-block;
+  margin-top: 15px;
+  padding: 8px 14px;
+  text-decoration: none;
+  background: #111;
+  color: #fff;
+  border-radius: 6px;
+  transition: opacity 0.3s ease;
+}
+
+.btn-volver:hover {
+  opacity: 0.8;
+}
+
+/* ==============================
+   PÁGINA POST (artículo individual)
+============================== */
+
+.post-container {
+  max-width: 800px;
+  margin: 60px auto;
+  padding: 0 20px;
+  line-height: 1.8;
+}
+
+.post-container h1 {
+  margin-bottom: 20px;
+}
+
+.post-container p {
+  margin-bottom: 20px;
+  color: #444;
+}
+
+/* ==============================
+   RESPONSIVE
+============================== */
+
+@media (min-width: 768px) {
+  .proyectos-container {
+    flex-direction: row;
+  }
+
+  .card-proyecto {
+    flex: 1;
+  }
+}
