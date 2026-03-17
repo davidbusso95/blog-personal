@@ -1,98 +1,161 @@
 /* ==============================
    TARJETA DE POST DEL BLOG
-============================== */
+   ============================== */
 
-/* Contenedor individual de cada artículo */
 .card-blog {
-  background: #f4f4f4; /* Fondo claro */
-  padding: 20px; /* Espaciado interno */
-  border-radius: 10px; /* Bordes redondeados */
-  margin-bottom: 20px; /* Separación entre tarjetas */
-  transition: transform 0.3s ease; /* Animación suave al hacer hover */
+  background: var(--color-fondo);
+  padding: 25px;
+  border-radius: var(--radio);
+  margin-bottom: 25px;
+  transition: var(--transicion);
+  border: 1px solid var(--color-borde);
 }
 
-/* Animación sutil al pasar el mouse */
 .card-blog:hover {
-  transform: translateY(-5px); /* Se eleva ligeramente */
+  transform: translateY(-5px);
+  box-shadow: var(--sombra-hover);
 }
 
-/* Enlace del título del artículo */
-.card-blog h2 a {
-  text-decoration: none; /* Quita subrayado */
-  color: #111; /* Color oscuro */
+.card-blog h3 a {
+  text-decoration: none;
+  color: var(--color-texto);
+  font-size: 1.3rem;
+  transition: var(--transicion);
+}
+
+.card-blog h3 a:hover {
+  color: var(--color-acento);
 }
 
 /* ==============================
    TEXTO RESUMEN DEL POST
-============================== */
+   ============================== */
 
 .blog-resumen {
-  margin: 15px 0; /* Espacio arriba y abajo */
-  line-height: 1.6; /* Mejora legibilidad */
-  color: #444; /* Gris oscuro */
+  margin: 15px 0;
+  line-height: 1.7;
+  color: var(--color-texto-secundario);
 }
 
 /* ==============================
    BOTÓN "LEER MÁS"
-============================== */
+   ============================== */
 
 .leer-mas {
-  text-decoration: none; /* Sin subrayado */
-  font-weight: bold; /* Más visible */
-  color: #111;
-  transition: opacity 0.3s ease; /* Transición suave */
+  text-decoration: none;
+  font-weight: 600;
+  color: var(--color-acento);
+  transition: var(--transicion);
+  display: inline-block;
 }
 
-/* Efecto hover */
 .leer-mas:hover {
-  opacity: 0.7; /* Ligera transparencia */
+  color: var(--color-acento-hover);
+  transform: translateX(5px);
 }
 
 /* ==============================
    HEADER DEL BLOG
-============================== */
+   ============================== */
 
 .blog-header {
-  text-align: center; /* Centra contenido */
-  padding: 40px 20px; /* Espaciado interno */
+  text-align: center;
+  padding: 60px 20px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important;
+  color: white;
+  position: relative;
+}
+
+.blog-header h1 {
+  font-size: 2.5rem;
+  margin-bottom: 10px;
+}
+
+.blog-header p {
+  opacity: 0.9;
+  font-size: 1.1rem;
 }
 
 /* ==============================
    BOTÓN VOLVER AL PORTFOLIO
-============================== */
+   ============================== */
 
 .btn-volver {
   display: inline-block;
-  margin-top: 15px;
-  padding: 8px 14px;
+  margin-top: 20px;
+  padding: 12px 24px;
   text-decoration: none;
-  background: #111; /* Fondo oscuro */
-  color: #fff; /* Texto blanco */
-  border-radius: 6px;
-  transition: opacity 0.3s ease;
+  background: rgba(255, 255, 255, 0.2);
+  color: white;
+  border-radius: 25px;
+  font-weight: 600;
+  transition: var(--transicion);
+  border: 1px solid rgba(255, 255, 255, 0.3);
 }
 
-/* Hover botón volver */
 .btn-volver:hover {
-  opacity: 0.8;
+  background: rgba(255, 255, 255, 0.3);
+  transform: translateX(-5px);
 }
 
 /* ==============================
    CONTENEDOR GENERAL DEL BLOG
-============================== */
+   ============================== */
 
 .blog-container {
   padding: 40px 20px;
-  max-width: 1000px; /* Limita ancho en desktop */
-  margin: auto; /* Centra el contenido */
+  max-width: 1000px;
+  margin: auto;
 }
 
-/* Sección de posts */
 .blog-posts {
-  margin-bottom: 60px; /* Espacio antes de proyectos */
+  margin-bottom: 50px;
 }
 
-/* Sección de proyectos dentro del blog */
 .blog-proyectos {
-  margin-bottom: 60px;
+  margin-bottom: 50px;
+}
+
+.blog-footer {
+  text-align: center;
+  padding: 30px 20px;
+  background: var(--color-fondo-secundario);
+  color: var(--color-texto-secundario);
+}
+
+/* ==============================
+   BOTONES DE PROYECTOS
+   ============================== */
+
+.card-botones {
+  display: flex;
+  justify-content: flex-start;
+  padding: 0 20px 20px;
+}
+
+.card-proyecto {
+  display: flex;
+  flex-direction: column;
+}
+
+.card-proyecto p {
+  flex: 1;
+}
+
+/* ==============================
+   RESPONSIVE
+   ============================== */
+
+@media (max-width: 768px) {
+  .blog-header h1 {
+    font-size: 2rem;
+  }
+
+  .blog-container {
+    padding: 20px 15px;
+  }
+
+  .card-blog {
+    padding: 20px;
+  }
 }

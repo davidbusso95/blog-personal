@@ -5,10 +5,114 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>David Busso | Front-End Developer</title>
     <meta name="description" content="Portfolio y blog de David Busso. Desarrollo web Front End, proyectos reales y aprendizaje." />
+
+    <link rel="stylesheet" href="./css/style.css" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   </head>
+
   <body>
-    <!-- Punto de montaje de la app React -->
-    <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
+    <!-- Botón cambio de tema -->
+    <button id="toggle-theme" aria-label="Cambiar tema">🌙</button>
+
+    <!-- Header con presentación -->
+    <header>
+      <img src="./img/foto-perfil.png" alt="Foto de perfil de David Busso" />
+      <h1>David Busso</h1>
+      <p>Desarrollador Web Front End</p>
+
+      <nav>
+        <a href="#sobre-mi">Sobre mí</a>
+        <a href="#proyectos">Proyectos</a>
+        <a href="#contacto">Contacto</a>
+        <a href="./blog.html" target="_blank">Blog</a>
+      </nav>
+    </header>
+
+    <!-- Sección Sobre mí -->
+    <section id="sobre-mi">
+      <h2>Sobre mi</h2>
+      <p>
+        Soy David, desarrollador web en formación enfocado en front-end development.
+        <br />
+        Me interesa crear interfaces claras, funcionales y bien estructuradas, prestando atención tanto a la experiencia del usuario como a la organización del código.
+        Disfruto aprender nuevas tecnologías del ecosistema web y seguir mejorando mis habilidades como desarrollador.
+        <br />
+        Actualmente estoy buscando oportunidades de trabajo remoto como desarrollador front-end junior,
+        donde pueda seguir creciendo profesionalmente y aportar valor a proyectos reales.
+      </p>
+    </section>
+
+    <!-- Sección Proyectos -->
+    <section id="proyectos">
+      <h2>Proyectos</h2>
+      <div class="proyectos-container">
+        <!-- Proyecto 1: Busso Motos -->
+        <article class="card-proyecto">
+          <img src="./img/bussomotos-web.png" alt="Sitio web Busso Motos" loading="lazy" />
+          <h3>Busso Motos</h3>
+          <p>Sitio web para concesionaria de motos. Diseño responsive, estructura clara y optimización básica.</p>
+          <a href="https://davidbusso95.github.io/bussomotos-web/" target="_blank" rel="noopener noreferrer">
+            Ver sitio
+          </a>
+          <a href="https://github.com/davidbusso95/bussomotos-web" target="_blank" rel="noopener noreferrer">
+            Ver código
+          </a>
+        </article>
+
+        <!-- Proyecto 2: Inversor App -->
+        <article class="card-proyecto">
+          <img src="./img/inversor-app.png" alt="Aplicación web Inversor App" loading="lazy" />
+          <h3>Inversor App</h3>
+          <p>Aplicación web para seguimiento de inversiones. Implementa lógica con JavaScript y manejo de datos.</p>
+          <a href="https://davidbusso95.github.io/inversor-app/" target="_blank" rel="noopener noreferrer">
+            Ver sitio
+          </a>
+          <a href="https://github.com/davidbusso95/inversor-app" target="_blank" rel="noopener noreferrer">
+            Ver código
+          </a>
+        </article>
+
+        <!-- Proyecto 3: Gotas de Luz -->
+        <article class="card-proyecto">
+          <img src="./img/gotasdeluz.png" alt="Sitio web Gotas de Luz" loading="lazy" />
+          <h3>Gotas de Luz</h3>
+          <p>Sitio web para organización sin ánimo de lucro. Diseño responsive, estructura clara y optimización básica.</p>
+          <a href="https://davidbusso95.github.io/Gotas-de-luz-web/" target="_blank" rel="noopener noreferrer">
+            Ver sitio
+          </a>
+          <a href="https://github.com/davidbusso95/Gotas-de-luz-web" target="_blank" rel="noopener noreferrer">
+            Ver código
+          </a>
+        </article>
+      </div>
+    </section>
+
+    <!-- Footer con contacto -->
+    <footer id="contacto">
+      <p>Email: david.busso95@gmail.com</p>
+      <address>
+        <a href="https://github.com/davidbusso95" target="_blank" rel="noopener noreferrer">
+          GitHub
+        </a>
+        |
+        <a href="https://www.linkedin.com/in/david-busso/" target="_blank" rel="noopener noreferrer">
+          LinkedIn
+        </a>
+      </address>
+      <p>© <span id="year"></span> David Busso</p>
+    </footer>
+
+    <!-- Botón flotante WhatsApp -->
+    <a href="https://wa.me/543413456789" class="wpp-btn" target="_blank" rel="noopener noreferrer" aria-label="Contactar por WhatsApp">
+      <img src="./img/whatsapp.png" alt="WhatsApp" />
+    </a>
+
+    <!-- Contador de visitas -->
+    <div id="contador-visitas"></div>
+
+    <!-- Scripts -->
+    <script src="./js/script.js"></script>
   </body>
 </html>

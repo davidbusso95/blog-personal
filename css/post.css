@@ -1,28 +1,74 @@
 /* ==============================
    CONTENEDOR DEL POST
-============================== */
+   ============================== */
 
-/* Limita el ancho del artículo y lo centra */
 .post-container {
-  max-width: 800px; /* Ancho cómodo para lectura */
-  margin: 60px auto; /* Centrado vertical y horizontal */
-  padding: 0 20px; /* Espacio lateral en mobile */
-  line-height: 1.8; /* Mejora la legibilidad */
+  max-width: 800px;
+  margin: 60px auto;
+  padding: 40px;
+  background: var(--color-fondo-secundario);
+  border-radius: var(--radio);
+  box-shadow: var(--sombra-suave);
+  line-height: 1.8;
 }
-
-/* ==============================
-   TÍTULO DEL POST
-============================== */
 
 .post-container h1 {
-  margin-bottom: 20px; /* Separación del contenido */
+  font-size: 2rem;
+  color: var(--color-texto);
+  margin-bottom: 30px;
+  position: relative;
+  padding-bottom: 20px;
+}
+
+.post-container h1::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 60px;
+  height: 3px;
+  background: var(--color-acento);
+  border-radius: 2px;
+}
+
+.post-container p {
+  margin-bottom: 25px;
+  color: var(--color-texto-secundario);
+  font-size: 1.05rem;
 }
 
 /* ==============================
-   PÁRRAFOS DEL POST
-============================== */
+   BOTÓN VOLVER
+   ============================== */
 
-.post-container p {
-  margin-bottom: 20px; /* Espacio entre párrafos */
-  color: #444; /* Gris oscuro suave */
+.btn-volver {
+  display: inline-block;
+  margin-top: 30px;
+  padding: 12px 24px;
+  text-decoration: none;
+  background: var(--color-acento);
+  color: white;
+  border-radius: 8px;
+  font-weight: 600;
+  transition: var(--transicion);
+}
+
+.btn-volver:hover {
+  background: var(--color-acento-hover);
+  transform: translateX(-5px);
+}
+
+/* ==============================
+   RESPONSIVE
+   ============================== */
+
+@media (max-width: 768px) {
+  .post-container {
+    margin: 20px 15px;
+    padding: 25px;
+  }
+
+  .post-container h1 {
+    font-size: 1.6rem;
+  }
 }

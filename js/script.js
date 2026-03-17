@@ -1,4 +1,13 @@
 // ==============================
+//  AÑO ACTUAL EN FOOTER
+// ==============================
+
+const yearSpan = document.getElementById('year');
+if (yearSpan) {
+  yearSpan.textContent = new Date().getFullYear();
+}
+
+// ==============================
 //  CAMBIO DE TEMA CLARO / OSCURO
 // ==============================
 

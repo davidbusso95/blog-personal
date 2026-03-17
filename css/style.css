@@ -1,8 +1,24 @@
 /* ==============================
+   VARIABLES CSS
+   ============================== */
+
+:root {
+  --color-fondo: #f8f9fa;
+  --color-fondo-secundario: #ffffff;
+  --color-texto: #2d3436;
+  --color-texto-secundario: #636e72;
+  --color-acento: #6c5ce7;
+  --color-acento-hover: #5b4cc4;
+  --color-borde: #dfe6e9;
+  --sombra-suave: 0 4px 20px rgba(0, 0, 0, 0.08);
+  --sombra-hover: 0 8px 30px rgba(0, 0, 0, 0.15);
+  --radio: 16px;
+  --transicion: all 0.3s ease;
+}
+
+/* ==============================
    RESET GLOBAL
-   Normaliza márgenes, paddings y modelo de caja
-   para evitar comportamientos inconsistentes
-============================== */
+   ============================== */
 
 * {
   margin: 0;
@@ -11,107 +27,151 @@
 }
 
 /* ==============================
-   ESTILOS BASE DEL DOCUMENTO
-   Define tipografía principal y colores base
-============================== */
+   ESTILOS BASE
+   ============================== */
+
+html {
+  scroll-behavior: smooth;
+}
 
 body {
-  font-family: Arial, sans-serif;
-  background-color: var(--color-blanco);
-  color: var(--color-principal);
-  line-height: 1.6;
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  background-color: var(--color-fondo);
+  color: var(--color-texto);
+  line-height: 1.7;
 }
 
 /* ==============================
    MODO OSCURO
-   Se activa agregando la clase .dark al body
-   Cambia fondos y colores para mejor contraste
-============================== */
+   ============================== */
 
 body.dark {
-  background-color: #121212;
-  color: #eaeaea;
+  --color-fondo: #0f0f0f;
+  --color-fondo-secundario: #1a1a1a;
+  --color-texto: #f0f0f0;
+  --color-texto-secundario: #a0a0a0;
+  --color-acento: #a29bfe;
+  --color-acento-hover: #8176f0;
+  --color-borde: #2d2d2d;
+  --sombra-suave: 0 4px 20px rgba(0, 0, 0, 0.3);
+  --sombra-hover: 0 8px 30px rgba(0, 0, 0, 0.5);
 }
 
 body.dark header {
-  background-color: #000;
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
 }
 
 body.dark section {
-  background-color: #1e1e1e;
+  background: var(--color-fondo-secundario);
 }
 
 /* ==============================
-   HEADER PRINCIPAL
-   Contiene presentación y navegación
-============================== */
+   HEADER
+   ============================== */
 
 header {
-  background-color: #1f2933;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
   color: white;
-  padding: 30px 20px;
+  padding: 60px 20px;
   text-align: center;
+  position: relative;
+  overflow: hidden;
 }
 
-/* Ajustes de jerarquía visual en el header */
+header::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  opacity: 0.5;
+}
 
 header h1 {
-  margin-bottom: 5px;
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin-bottom: 8px;
+  position: relative;
 }
 
-header p {
-  margin-top: 0;
-  font-size: 1.1rem;
+header > p {
+  font-size: 1.2rem;
   opacity: 0.9;
+  position: relative;
 }
 
-/* Imagen de perfil responsive */
+/* Imagen de perfil */
 
 header img {
-  width: 250px;
+  width: 180px;
+  height: 180px;
   border-radius: 50%;
-  max-width: 100%;
-  height: auto;
+  object-fit: cover;
+  border: 4px solid rgba(255, 255, 255, 0.3);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+  margin-bottom: 20px;
+  transition: var(--transicion);
+}
+
+header img:hover {
+  transform: scale(1.05);
+  border-color: rgba(255, 255, 255, 0.5);
 }
 
 /* ==============================
    NAVEGACIÓN
-============================== */
+   ============================== */
 
 nav {
-  margin-top: 15px;
+  margin-top: 25px;
+  position: relative;
 }
 
 nav a {
-  color: #9fd3c7;
-  margin: 0 10px;
+  color: rgba(255, 255, 255, 0.9);
+  margin: 0 15px;
   text-decoration: none;
-  font-weight: bold;
+  font-weight: 600;
+  font-size: 1rem;
+  padding: 8px 16px;
+  border-radius: 25px;
+  transition: var(--transicion);
 }
 
-/* Hover simple y limpio */
-
 nav a:hover {
-  text-decoration: underline;
+  background: rgba(255, 255, 255, 0.2);
+  text-decoration: none;
 }
 
 /* ==============================
    BOTÓN CAMBIO DE TEMA
-   Posicionado fijo para acceso rápido
-============================== */
+   ============================== */
 
 #toggle-theme {
-  background: none;
-  border: none;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
   cursor: pointer;
-  font-size: 1.4rem;
+  font-size: 1.2rem;
   position: fixed;
   top: 16px;
   right: 16px;
   z-index: 1000;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: var(--transicion);
+  backdrop-filter: blur(10px);
 }
 
-/* Se elimina el outline visual por diseño */
+#toggle-theme:hover {
+  background: rgba(255, 255, 255, 0.2);
+  transform: rotate(15deg);
+}
 
 #toggle-theme:focus,
 #toggle-theme:active {
@@ -120,157 +180,164 @@ nav a:hover {
 }
 
 /* ==============================
-   SECCIONES GENERALES
-   Contenedor central con ancho máximo
-============================== */
+   SECCIONES
+   ============================== */
 
 section {
-  padding: 30px;
-  max-width: 900px;
-  margin: 30px auto;
-  background: white;
-  border-radius: 6px;
+  padding: 40px;
+  max-width: 1100px;
+  margin: 40px auto;
+  background: var(--color-fondo-secundario);
+  border-radius: var(--radio);
+  box-shadow: var(--sombra-suave);
 }
 
-/* Títulos de sección con separación visual */
-
-h2 {
-  border-bottom: 2px solid #ddd;
-  padding-bottom: 10px;
+section h2 {
+  font-size: 1.8rem;
+  margin-bottom: 25px;
+  color: var(--color-texto);
+  position: relative;
+  padding-bottom: 15px;
 }
 
-/* ==============================
-   BLOQUE PROYECTO SIMPLE
-   (estructura anterior)
-============================== */
-
-.proyecto {
-  border: 1px solid #ddd;
-  padding: 20px;
-  margin-top: 15px;
-  border-radius: 5px;
+section h2::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 50px;
+  height: 3px;
+  background: var(--color-acento);
+  border-radius: 2px;
 }
 
-.proyecto a {
-  display: inline-block;
-  margin-top: 10px;
-  color: #1f2933;
-  font-weight: bold;
-  text-decoration: none;
-}
-
-.proyecto a:hover {
-  text-decoration: underline;
+section p {
+  color: var(--color-texto-secundario);
+  font-size: 1.05rem;
 }
 
 /* ==============================
-   CONTENEDOR DE CARDS DE PROYECTOS
-   Layout mobile first con flexbox
-============================== */
+   PROYECTOS
+   ============================== */
 
 .proyectos-container {
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 30px;
+  margin-top: 30px;
 }
-
-/* Card individual de proyecto */
 
 .card-proyecto {
-  background: #f4f4f4;
-  padding: 20px;
-  border-radius: 10px;
-  transition:
-    transform 0.3s ease,
-    box-shadow 0.3s ease;
+  background: var(--color-fondo);
+  padding: 0;
+  border-radius: var(--radio);
+  transition: var(--transicion);
+  overflow: hidden;
+  border: 1px solid var(--color-borde);
 }
 
-/* Imagen dentro de la card */
+.card-proyecto:hover {
+  transform: translateY(-8px);
+  box-shadow: var(--sombra-hover);
+}
 
 .card-proyecto img {
   width: 100%;
-  border-radius: 8px;
-  margin-bottom: 10px;
+  height: 180px;
+  object-fit: cover;
+  display: block;
 }
 
-/* Efecto hover sutil */
-
-.card-proyecto:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+.card-proyecto h3 {
+  padding: 20px 20px 10px;
+  font-size: 1.3rem;
+  color: var(--color-texto);
 }
 
-/* Botones dentro de las cards */
+.card-proyecto p {
+  padding: 0 20px 15px;
+  font-size: 0.95rem;
+}
 
 .card-proyecto a {
   display: inline-block;
-  margin-top: 8px;
-  margin-right: 8px;
-  padding: 6px 12px;
+  margin: 0 8px 20px 20px;
+  padding: 10px 20px;
   text-decoration: none;
-  background: #111;
-  color: #fff;
-  border-radius: 5px;
-  transition: opacity 0.3s ease;
+  background: var(--color-acento);
+  color: white;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  transition: var(--transicion);
 }
 
 .card-proyecto a:hover {
-  opacity: 0.8;
+  background: var(--color-acento-hover);
+}
+
+.card-proyecto a:last-of-type {
+  background: transparent;
+  color: var(--color-acento);
+  border: 2px solid var(--color-acento);
+}
+
+.card-proyecto a:last-of-type:hover {
+  background: var(--color-acento);
+  color: white;
 }
 
 /* ==============================
    FOOTER
-============================== */
+   ============================== */
 
 footer {
   text-align: center;
-  padding: 20px;
-  color: #666;
+  padding: 40px 20px;
+  background: var(--color-fondo-secundario);
+  color: var(--color-texto-secundario);
+  margin-top: 40px;
 }
 
-/* ==============================
-   BOTÓN VOLVER ARRIBA
-============================== */
+footer p {
+  margin-bottom: 10px;
+}
 
-#btn-top {
-  position: fixed;
-  bottom: 30px;
-  right: 30px;
-  padding: 10px 15px;
-  font-size: 30px;
-  display: none;
-  border: none;
-  border-radius: 50%;
-  cursor: pointer;
+footer address {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin-bottom: 15px;
+}
+
+footer a {
+  color: var(--color-acento);
+  text-decoration: none;
+  font-weight: 600;
+  transition: var(--transicion);
+}
+
+footer a:hover {
+  color: var(--color-acento-hover);
 }
 
 /* ==============================
    BOTÓN WHATSAPP FLOTANTE
-============================== */
+   ============================== */
 
 .wpp-btn {
   position: fixed;
-  bottom: 20px;
-  right: 20px;
-  width: 55px;
-  height: 55px;
-  background-color: #25d366;
-
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  font-size: 1.8rem;
-  text-decoration: none;
-
+  bottom: 25px;
+  right: 25px;
+  width: 60px;
+  height: 60px;
+  z-index: 1000;
   opacity: 0;
   pointer-events: none;
   transform: translateY(20px);
-  z-index: 1000;
+  transition: var(--transicion);
 }
-
-/* Estado visible activado por JS */
 
 .wpp-btn.show {
   opacity: 1;
@@ -278,24 +345,106 @@ footer {
   transform: translateY(0);
 }
 
-/* Hover leve */
+.wpp-btn img {
+  width: 100%;
+  height: auto;
+  border-radius: 50%;
+  box-shadow: 0 6px 20px rgba(37, 211, 102, 0.4);
+  transition: var(--transicion);
+}
 
-.wpp-btn:hover {
-  transform: scale(1.1);
+.wpp-btn:hover img {
+  transform: scale(1.15);
 }
 
 /* ==============================
-   RESPONSIVE - TABLET / DESKTOP
-============================== */
+   ANIMACIONES DE ENTRADA
+   ============================== */
 
-@media (min-width: 768px) {
-  /* En pantallas mayores, las cards se muestran en fila */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
 
-  .proyectos-container {
-    flex-direction: row;
+section {
+  animation: fadeInUp 0.6s ease forwards;
+}
+
+section:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+section:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+/* ==============================
+   RESPONSIVE
+   ============================== */
+
+@media (max-width: 768px) {
+  header {
+    padding: 40px 20px;
   }
 
-  .card-proyecto {
-    flex: 1;
+  header h1 {
+    font-size: 2rem;
+  }
+
+  header img {
+    width: 140px;
+    height: 140px;
+  }
+
+  nav a {
+    margin: 0 8px;
+    padding: 6px 12px;
+    font-size: 0.9rem;
+  }
+
+  section {
+    padding: 25px;
+    margin: 20px 15px;
+  }
+
+  .proyectos-container {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .card-proyecto img {
+    height: 160px;
+  }
+}
+
+@media (max-width: 480px) {
+  header h1 {
+    font-size: 1.6rem;
+  }
+
+  nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 5px;
+  }
+
+  nav a {
+    margin: 5px;
+  }
+
+  section h2 {
+    font-size: 1.4rem;
+  }
+
+  .wpp-btn {
+    width: 50px;
+    height: 50px;
   }
 }
